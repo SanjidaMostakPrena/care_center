@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "@/Component/Header";
+import Navbar from "@/Component/Layout/Navbar";
+import Footer from "@/Component/Layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +25,15 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+  <header className="py-2 md:w-11/12 mx-auto">
+    <Navbar></Navbar>
+  </header>
+
+        <main className="py-2 md:w-11/12 mx-auto">{children}</main>
+        <footer>
+          <Footer></Footer>
+        </footer>
+        
       </body>
     </html>
   );
